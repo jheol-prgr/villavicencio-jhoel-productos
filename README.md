@@ -171,34 +171,45 @@ Resultado esperado: `200 OK` con coincidencias parciales. Si no hay resultados, 
 
 ## Evidencias de Prueba
 
-Las pruebas se realizan desde Swagger, verificando que los datos se guarden, consulten, actualicen y eliminen desde SQL Server.
+Las pruebas fueron realizadas desde Swagger y verificadas en SQL Server. Las capturas muestran que las operaciones se ejecutan contra la base de datos `ExamProDb`.
 
-| Prueba | Endpoint | Resultado esperado | Evidencia |
+| Orden | Prueba | Endpoint | Resultado |
 | --- | --- | --- | --- |
-| Crear producto | POST `/api/productos` | 201 Created | Captura Swagger POST |
-| Listar productos | GET `/api/productos` | 200 OK | Captura Swagger GET |
-| Buscar por ID | GET `/api/productos/{id}` | 200 OK o 404 Not Found | Captura Swagger GET ID |
-| Actualizar producto | PUT `/api/productos/{id}` | 204 No Content | Captura Swagger PUT |
-| Eliminar producto | DELETE `/api/productos/{id}` | 204 No Content | Captura Swagger DELETE |
-| Buscar por nombre | GET `/api/productos/buscar?nombre=texto` | 200 OK | Captura Swagger Buscar |
+| 1 | Crear producto | POST `/api/productos` | Producto registrado correctamente |
+| 2 | Listar productos | GET `/api/productos` | Productos consultados desde SQL Server |
+| 3 | Actualizar producto | PUT `/api/productos/{id}` | Producto actualizado correctamente |
+| 4 | Verificar actualizacion | Consulta SQL Server | Registro actualizado en la base de datos |
+| 5 | Eliminar producto | DELETE `/api/productos/{id}` | Producto eliminado correctamente |
+| 6 | Verificar eliminacion | Consulta SQL Server | Registro eliminado en la base de datos |
 
-## Comandos Git Sugeridos
+### 1. POST - Crear Producto
 
-Cuando se vaya a subir al repositorio nuevo:
+![Prueba POST exitosa](post%20exitoso.jpeg)
 
-```bash
-git init
-git add .
-git commit -m "Crear API de productos"
-git remote add origin https://github.com/jheol-prgr/villavicencio-jhoel-productos.git
-git branch -M main
-git push -u origin main
-```
+### 2. GET - Listar Productos
 
-Segundo commit sugerido despues de agregar evidencias:
+![Prueba GET exitosa](get%20exitoso.jpeg)
 
-```bash
-git add README.md
-git commit -m "Agregar evidencias de pruebas"
-git push
+### 3. PUT - Actualizar Producto
+
+![Prueba PUT exitosa](put%20exitoso.jpeg)
+
+### 4. PUT - Verificacion en Base de Datos
+
+![Prueba PUT en base de datos](put%20exitoso%20db.jpeg)
+
+### 5. DELETE - Eliminar Producto
+
+![Prueba DELETE exitosa](delet%20exitso.jpeg)
+
+### 6. DELETE - Verificacion en Base de Datos
+
+![Prueba DELETE en base de datos](delet%20exitoso%20db.jpeg)
+
+## Repositorio GitHub
+
+Proyecto subido a GitHub:
+
+```text
+https://github.com/jheol-prgr/villavicencio-jhoel-productos.git
 ```
