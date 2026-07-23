@@ -96,25 +96,6 @@ http://localhost:5252/swagger
 
 Resultado esperado: `204 No Content`
 
-### DELETE /api/productos/{id}
-
-Ejemplo:
-
-```text
-/api/productos/1
-```
-
-Resultado esperado: `204 No Content`
-
-### GET /api/productos/buscar?nombre=nombre_producto
-
-Ejemplo:
-
-```text
-/api/productos/buscar?nombre=Laptop
-```
-
-Resultado esperado: `200 OK` con coincidencias parciales. Si no hay resultados, devuelve una lista vacia.
 
 ## Evidencias de Prueba
 
