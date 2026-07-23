@@ -94,59 +94,6 @@ http://localhost:5252/swagger
 | DELETE | `/api/productos/{id}` | Elimina un producto existente |
 | GET | `/api/productos/buscar?nombre=texto` | Busca productos por coincidencia parcial del nombre |
 
-## Ejemplos de Prueba en Swagger
-
-### POST /api/productos
-
-Body:
-
-```json
-{
-  "nombre": "Laptop Lenovo",
-  "descripcion": "Laptop para oficina",
-  "precio": 2500.00,
-  "stock": 10
-}
-```
-
-Resultado esperado: `201 Created`
-
-### GET /api/productos
-
-Resultado esperado: `200 OK` con la lista de productos registrados en SQL Server.
-
-### GET /api/productos/{id}
-
-Ejemplo:
-
-```text
-/api/productos/1
-```
-
-Resultado esperado si existe: `200 OK`
-
-Resultado esperado si no existe: `404 Not Found`
-
-### PUT /api/productos/{id}
-
-Ejemplo:
-
-```text
-/api/productos/1
-```
-
-Body:
-
-```json
-{
-  "id": 1,
-  "nombre": "Laptop Lenovo Actualizada",
-  "descripcion": "Laptop actualizada para oficina",
-  "precio": 2700.00,
-  "stock": 8
-}
-```
-
 Resultado esperado: `204 No Content`
 
 ### DELETE /api/productos/{id}
